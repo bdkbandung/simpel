@@ -264,6 +264,14 @@
     z-index: 1085;
   }
 
+  /* Angkat panel yang memiliki dropdown TomSelect aktif di atas panel saudara (karena backdrop-filter membuat stacking context) */
+  .panel:has(.ts-wrapper.dropdown-active),
+  .panel:has(.ts-wrapper.focus),
+  .item-row:has(.ts-wrapper.dropdown-active) {
+    position: relative;
+    z-index: 30;
+  }
+
   .ts-dropdown .active {
     background: var(--g50);
     color: var(--ink);

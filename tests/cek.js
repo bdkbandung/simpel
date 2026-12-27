@@ -29,16 +29,20 @@ for (const f of berkasPublik) {
 }
 
 assert.ok(fs.existsSync(path.join(root, 'docs/.nojekyll')), 'docs/.nojekyll wajib ada');
+assert.ok(fs.existsSync(path.join(root, 'docs/assets/logo-simpel.png')), 'docs/assets/logo-simpel.png wajib ada secara lokal');
 
 const html = fs.readFileSync(path.join(root, 'docs/index.html'), 'utf8');
 assert.ok(html.includes('<html lang="id"'), 'html lang="id" wajib ada');
 assert.ok(html.includes(EXPECTED_API_ID), 'SIMPEL_API_URL wajib mengarah ke Web App aktif persediaanbdkbandung');
 const riffCount = (html.match(/https:\/\/riffworks\.my\.id\//g) || []).length;
 assert.ok(riffCount >= 2, 'Footer Portal dan Admin wajib mengarah ke https://riffworks.my.id/ (ditemukan ' + riffCount + ')');
+assert.ok(html.includes('assets/logo-simpel.png'), 'Logo SIMPEL wajib dimuat dari aset lokal assets/logo-simpel.png');
+assert.ok(!html.includes('i.ibb.co.com'), 'Tidak boleh lagi bergantung pada host logo eksternal i.ibb.co.com');
 assert.ok(!/user-scalable\s*=\s*no|maximum-scale\s*=\s*1\b/i.test(html), 'Viewport tidak boleh mengunci zoom');
 
 const css = fs.readFileSync(path.join(root, 'docs/assets/style.css'), 'utf8');
 assert.ok(!/^\s*<style/i.test(css) && !/<\/style>\s*$/i.test(css), 'style.css tidak boleh dibungkus tag <style>');
+assert.ok(css.includes('.panel:has(.ts-wrapper.dropdown-active)'), 'style.css wajib mengangkat stacking context .panel saat TomSelect aktif');
 
 for (const jf of ['docs/assets/common.js', 'docs/assets/portal.js', 'docs/assets/admin.js']) {
   const js = fs.readFileSync(path.join(root, jf), 'utf8');
