@@ -1,0 +1,1365 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SIMPEL BDK Bandung | Sistem Informasi Manajemen Persediaan dan Logistik</title>
+  <meta name="description" content="Sistem Informasi Manajemen Persediaan dan Logistik Balai Diklat Keagamaan Bandung.">
+  <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/128/3500/3500823.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0..1,0&display=block" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/css/tom-select.bootstrap5.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+
+<body>
+  <div id="bootLoader" class="boot-loader">
+    <div class="boot-mark"><span class="ms">inventory_2</span></div>
+    <p>Memuat SIMPEL</p>
+  </div>
+<div id="portal" class="portal hidden">
+  <div class="portal-wrap">
+
+    <!-- ================= HALAMAN AWAL ================= -->
+    <section id="scr-landing" class="screen">
+      <header class="landing-top">
+        <div class="brand">
+          <img class="js-logo" alt="Logo SIMPEL">
+          <div><b>SIMPEL</b><span>Persediaan dan Logistik BDK Bandung</span></div>
+        </div>
+        <button class="admin-nav-btn" type="button" onclick="Portal.show('login')" aria-label="Login Pengelola"
+          title="Login Pengelola">
+          <span class="ms" aria-hidden="true">admin_panel_settings</span>
+          <span class="admin-nav-label">Login Pengelola</span>
+        </button>
+      </header>
+
+      <div class="landing">
+        <div class="landing-main">
+          <div class="hero-pill"><span class="dot"></span> Stok real-time • Langsung masuk ke pengelola</div>
+          <h1>Butuh barang kantor? Ajukan dari sini.</h1>
+          <p class="lead">Stok terlihat langsung dan permintaan otomatis masuk ke pengelola persediaan tanpa formulir
+            kertas.</p>
+
+          <div class="hero-actions">
+            <button class="hero-cta hero-cta-primary" type="button" onclick="Portal.openForm()">
+              <span class="ms" aria-hidden="true">edit_note</span>
+              <span>Ajukan barang</span>
+            </button>
+            <button class="hero-cta hero-cta-secondary" type="button" onclick="Portal.openStatus()">
+              <span class="ms" aria-hidden="true">fact_check</span>
+              <span>Cek status permintaan</span>
+            </button>
+          </div>
+          <p class="hero-note">
+            <span class="ms" aria-hidden="true">schedule</span>
+            <span>Selesai sekitar satu menit • Bisa pilih beberapa barang sekaligus</span>
+          </p>
+        </div>
+
+        <aside class="landing-aside">
+          <!-- Animasi alur permintaan barang vertikal (Maskot Dusi) -->
+          <div class="flow-stage" id="heroFlow" data-step="1" aria-label="Ilustrasi alur permintaan barang">
+            <div class="flow-head">
+              <div class="flow-status">
+                <span class="flow-badge" id="flowNum">1/5</span>
+                <span class="flow-caption" id="flowCaption">Pilih nama &amp; isi keperluan</span>
+              </div>
+              <button type="button" class="flow-toggle" id="flowToggle" aria-label="Jeda animasi alur" aria-pressed="false"
+                title="Jeda / putar animasi">
+                <span class="ms" id="flowToggleIco" aria-hidden="true">pause</span>
+              </button>
+            </div>
+
+            <div class="flow-body">
+              <div class="flow-canvas" aria-hidden="true">
+                <svg class="flow-svg" viewBox="0 0 160 390" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Jalur vertikal Dusi -->
+                  <rect x="0" y="0" width="76" height="390" fill="#EDF5F1" fill-opacity="0.6" />
+                  <line x1="76" y1="14" x2="76" y2="376" stroke="#DDE5E1" stroke-width="1.5" stroke-linecap="round" />
+
+                  <!-- Rel progres vertikal (y=43 ke y=347) -->
+                  <line x1="22" y1="43" x2="22" y2="347" stroke="#D9EBE3" stroke-width="4" stroke-linecap="round" />
+                  <line class="flow-rail-fill" x1="22" y1="43" x2="22" y2="347" stroke="#0F5D4A" stroke-width="4"
+                    stroke-linecap="round" />
+
+                  <!-- 5 Stasiun Vertikal -->
+                  <!-- Stasiun 1: Form / Clipboard -->
+                  <g class="flow-station st-1" transform="translate(0, 43)">
+                    <circle cx="22" cy="0" r="5" fill="#FFFFFF" stroke="#0F5D4A" stroke-width="2.5" class="st-node" />
+                    <rect x="103" y="-18" width="30" height="36" rx="5" fill="#FFFFFF" stroke="#B8CEC4" stroke-width="1.8"
+                      class="st-card" />
+                    <rect x="111" y="-22" width="14" height="7" rx="2.5" fill="#0F5D4A" />
+                    <line x1="109" y1="-7" x2="127" y2="-7" stroke="#0F5D4A" stroke-width="2" stroke-linecap="round" />
+                    <line x1="109" y1="0" x2="124" y2="0" stroke="#8FA99E" stroke-width="2" stroke-linecap="round" />
+                    <line x1="109" y1="7" x2="127" y2="7" stroke="#8FA99E" stroke-width="2" stroke-linecap="round" />
+                  </g>
+
+                  <!-- Stasiun 2: Rak Barang -->
+                  <g class="flow-station st-2" transform="translate(0, 119)">
+                    <circle cx="22" cy="0" r="5" fill="#FFFFFF" stroke="#B8CEC4" stroke-width="2.5" class="st-node" />
+                    <rect x="100" y="-17" width="36" height="34" rx="5" fill="#FFFFFF" stroke="#B8CEC4" stroke-width="1.8"
+                      class="st-card" />
+                    <line x1="105" y1="0" x2="131" y2="0" stroke="#DDE5E1" stroke-width="1.8" />
+                    <rect x="106" y="-12" width="9" height="9" rx="2" fill="#D8A872" />
+                    <rect x="119" y="-12" width="11" height="9" rx="2" fill="#0F5D4A" fill-opacity="0.2" stroke="#0F5D4A"
+                      stroke-width="1.3" />
+                    <rect x="106" y="4" width="12" height="8" rx="2" fill="#3D5A80" fill-opacity="0.22" />
+                    <circle cx="127" cy="8" r="4" fill="#14745C" />
+                  </g>
+
+                  <!-- Stasiun 3: Kirim Notifikasi -->
+                  <g class="flow-station st-3" transform="translate(0, 195)">
+                    <circle cx="22" cy="0" r="5" fill="#FFFFFF" stroke="#B8CEC4" stroke-width="2.5" class="st-node" />
+                    <circle cx="118" cy="0" r="18" fill="#FFFFFF" stroke="#B8CEC4" stroke-width="1.8" class="st-card" />
+                    <circle cx="118" cy="0" r="18" stroke="#14745C" stroke-width="2" class="st-pulse" />
+                    <path d="M110 0L126 -7L122 8L118 2L110 0Z" fill="#0F5D4A" />
+                  </g>
+
+                  <!-- Stasiun 4: Diproses & Cap Pengelola -->
+                  <g class="flow-station st-4" transform="translate(0, 271)">
+                    <circle cx="22" cy="0" r="5" fill="#FFFFFF" stroke="#B8CEC4" stroke-width="2.5" class="st-node" />
+                    <rect x="101" y="-17.5" width="34" height="35" rx="6" fill="#FFFFFF" stroke="#B8CEC4" stroke-width="1.8"
+                      class="st-card" />
+                    <g class="st-stamp">
+                      <circle cx="118" cy="0" r="11" fill="#EDF5F1" stroke="#0F5D4A" stroke-width="2" />
+                      <path d="M113 0.5L116.5 4L123.5 -3.5" stroke="#0F5D4A" stroke-width="2.4" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                    </g>
+                  </g>
+
+                  <!-- Stasiun 5: Siap Ambil -->
+                  <g class="flow-station st-5" transform="translate(0, 347)">
+                    <circle cx="22" cy="0" r="5" fill="#FFFFFF" stroke="#B8CEC4" stroke-width="2.5" class="st-node" />
+                    <rect x="100" y="-17" width="36" height="34" rx="7" fill="#0F5D4A" class="st-ready-bg" />
+                    <path d="M111 0L116 5L126 -6" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round"
+                      stroke-linejoin="round" />
+                    <g class="st-spark">
+                      <circle cx="100" cy="-22" r="2.2" fill="#E9A23B" />
+                      <circle cx="137" cy="-20" r="2.5" fill="#14745C" />
+                      <circle cx="118" cy="-27" r="2" fill="#E9A23B" />
+                    </g>
+                  </g>
+
+                  <!-- Paket / bon meluncur vertikal dari stasiun 3 ke 4 saat step 3 -->
+                  <g class="flow-fly-slip">
+                    <rect x="110" y="191" width="16" height="12" rx="2.5" fill="#FFFFFF" stroke="#0F5D4A" stroke-width="1.6" />
+                    <line x1="113" y1="195" x2="123" y2="195" stroke="#0F5D4A" stroke-width="1.4" stroke-linecap="round" />
+                    <line x1="113" y1="199" x2="120" y2="199" stroke="#8FA99E" stroke-width="1.4" stroke-linecap="round" />
+                  </g>
+
+                  <!-- MASKOT KARDUS "DUSI" (bergerak vertikal atas ke bawah) -->
+                  <g class="dusi-mover">
+                    <ellipse cx="0" cy="21" rx="15" ry="3.2" fill="#0B3F33" fill-opacity="0.16" class="dusi-shadow" />
+                    <g class="dusi-body-wrap">
+                      <g transform="translate(0, -72) scale(0.92)">
+                        <line x1="-6" y1="84" x2="-7" y2="93" stroke="#15231E" stroke-width="3" stroke-linecap="round"
+                          class="dusi-leg leg-l" />
+                        <line x1="6" y1="84" x2="7" y2="93" stroke="#15231E" stroke-width="3" stroke-linecap="round"
+                          class="dusi-leg leg-r" />
+
+                        <path d="M-16 71Q-22 73 -20 79" stroke="#15231E" stroke-width="2.6" stroke-linecap="round" fill="none"
+                          class="dusi-arm arm-l" />
+                        <path d="M16 71Q23 70 22 64" stroke="#15231E" stroke-width="2.6" stroke-linecap="round" fill="none"
+                          class="dusi-arm arm-r" />
+
+                        <path d="M-16 58L-21 52L-3 52L0 58Z" fill="#E8C396" stroke="#9C6B37" stroke-width="1.5"
+                          stroke-linejoin="round" class="dusi-flap flap-l" />
+                        <path d="M16 58L21 52L3 52L0 58Z" fill="#E8C396" stroke="#9C6B37" stroke-width="1.5"
+                          stroke-linejoin="round" class="dusi-flap flap-r" />
+
+                        <rect x="-17" y="57" width="34" height="28" rx="5" fill="#D8A872" stroke="#9C6B37" stroke-width="1.7" />
+                        <rect x="9" y="58" width="7" height="26" rx="3" fill="#C28D54" fill-opacity="0.55" />
+                        <rect x="-4" y="57" width="8" height="7" rx="1" fill="#0F5D4A" />
+
+                        <g class="dusi-face">
+                          <circle cx="-6.5" cy="70" r="2.3" fill="#15231E" class="dusi-eye" />
+                          <circle cx="6.5" cy="70" r="2.3" fill="#15231E" class="dusi-eye" />
+                          <circle cx="-5.8" cy="69.2" r="0.8" fill="#FFFFFF" />
+                          <circle cx="7.2" cy="69.2" r="0.8" fill="#FFFFFF" />
+                          <ellipse cx="-10.5" cy="73" rx="2.3" ry="1.3" fill="#D9383D" fill-opacity="0.28" />
+                          <ellipse cx="10.5" cy="73" rx="2.3" ry="1.3" fill="#D9383D" fill-opacity="0.28" />
+                          <path d="M-3.5 74.5Q0 78.2 3.5 74.5" stroke="#15231E" stroke-width="1.9" stroke-linecap="round"
+                            fill="none" />
+                        </g>
+
+                        <g class="dusi-prop prop-slip">
+                          <rect x="17" y="54" width="12" height="14" rx="2" fill="#FFFFFF" stroke="#0F5D4A"
+                            stroke-width="1.4" />
+                          <line x1="19.5" y1="58.5" x2="26.5" y2="58.5" stroke="#0F5D4A" stroke-width="1.3"
+                            stroke-linecap="round" />
+                          <line x1="19.5" y1="62" x2="25" y2="62" stroke="#8FA99E" stroke-width="1.3" stroke-linecap="round" />
+                        </g>
+
+                        <g class="dusi-prop prop-check">
+                          <circle cx="19" cy="59" r="7" fill="#0F5D4A" stroke="#FFFFFF" stroke-width="1.5" />
+                          <path d="M16 59L18.2 61.3L22.5 56.8" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                        </g>
+                      </g>
+                    </g>
+                  </g>
+                </svg>
+              </div>
+
+              <div class="flow-steps" role="tablist" aria-label="Tahapan permintaan barang">
+                <button type="button" class="flow-step active" data-go="1" role="tab" aria-selected="true">
+                  <span class="flow-step-num">1</span>
+                  <span class="flow-step-txt"><b>Isi Form</b><small>Pilih nama &amp; keperluan</small></span>
+                </button>
+                <button type="button" class="flow-step" data-go="2" role="tab" aria-selected="false">
+                  <span class="flow-step-num">2</span>
+                  <span class="flow-step-txt"><b>Pilih Barang</b><small>Bisa banyak barang sekaligus</small></span>
+                </button>
+                <button type="button" class="flow-step" data-go="3" role="tab" aria-selected="false">
+                  <span class="flow-step-num">3</span>
+                  <span class="flow-step-txt"><b>Kirim</b><small>Langsung masuk ke pengelola</small></span>
+                </button>
+                <button type="button" class="flow-step" data-go="4" role="tab" aria-selected="false">
+                  <span class="flow-step-num">4</span>
+                  <span class="flow-step-txt"><b>Disetujui</b><small>Diverifikasi petugas</small></span>
+                </button>
+                <button type="button" class="flow-step" data-go="5" role="tab" aria-selected="false">
+                  <span class="flow-step-num">5</span>
+                  <span class="flow-step-txt"><b>Ambil</b><small>Cek status &amp; ambil barang</small></span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================= FORM PERMINTAAN ================= -->
+    <section id="scr-form" class="screen hidden">
+      <div class="p-head">
+        <button class="back-btn" type="button" onclick="Portal.show('landing')"><span class="ms">arrow_back</span>
+          Kembali</button>
+        <div class="brand"><img class="js-logo" alt="">
+          <div><b>SIMPEL</b></div>
+        </div>
+      </div>
+
+      <h2 class="p-title">Form permintaan barang</h2>
+      <p class="p-sub">Kalau stok barang tidak cukup, permintaan tetap tercatat dengan status Ditangguhkan dan akan
+        diproses begitu stok tersedia.</p>
+
+      <form id="reqForm" class="form-grid" autocomplete="off" onsubmit="Portal.submit(event)">
+        <div>
+          <div class="panel">
+            <h3 class="panel-h">Data pemohon</h3>
+            <p class="panel-sub">Pilih namamu dari daftar pegawai.</p>
+            <div class="row g-3">
+              <div class="col-12 col-md-6">
+                <label class="form-label" for="reqNama">Nama pemohon</label>
+                <select id="reqNama" placeholder="Ketik untuk mencari nama"></select>
+              </div>
+              <div class="col-12 col-md-6">
+                <label class="form-label" for="reqKeperluan">Keperluan</label>
+                <input id="reqKeperluan" class="form-control" maxlength="300"
+                  placeholder="Contoh: Diklat Teknis Guru Madrasah">
+              </div>
+            </div>
+            <input type="text" id="reqWebsite" class="hp-field" tabindex="-1" aria-hidden="true">
+          </div>
+
+          <div class="panel">
+            <h3 class="panel-h">Barang yang diminta</h3>
+            <p class="panel-sub">Cari berdasarkan nama atau kode barang. Angka stok di samping nama adalah stok saat
+              ini.</p>
+            <div class="qp-box hidden" id="quickPickBox">
+              <div class="qp-head">Sering diminta (1-tap tambah)</div>
+              <div class="qp-chips" id="quickPickChips"></div>
+            </div>
+            <div id="itemRows"></div>
+            <button type="button" class="btn btn-soft add-item" onclick="Portal.addItem()"><span class="ms">add</span>
+              Tambah barang</button>
+          </div>
+
+          <div class="panel">
+            <label class="form-label" for="reqCatatan">Catatan untuk pengelola <span class="muted fw-normal">(boleh
+                dikosongkan)</span></label>
+            <textarea id="reqCatatan" class="form-control" rows="2" maxlength="300"
+              placeholder="Contoh: Diambil hari Senin pagi"></textarea>
+          </div>
+        </div>
+
+        <aside class="form-aside">
+          <div class="panel">
+            <h3 class="panel-h">Ringkasan</h3>
+            <p class="panel-sub" id="sumWho">Nama belum dipilih</p>
+            <ul class="summary-list" id="sumList"></ul>
+            <div class="summary-empty" id="sumEmpty">Belum ada barang dipilih.</div>
+            <button type="submit" class="btn btn-primary w-100" id="btnKirim"><span class="ms">send</span> Kirim
+              permintaan</button>
+          </div>
+        </aside>
+      </form>
+      <div class="mobile-submit-bar" id="mobileSubmitBar">
+        <div class="ms-info">
+          <span>Total permintaan</span>
+          <b class="tnum" id="mSumCount">Belum ada barang</b>
+        </div>
+        <button type="submit" form="reqForm" class="btn btn-primary" id="btnKirimMobile"><span class="ms">send</span>
+          Kirim</button>
+      </div>
+    </section>
+
+    <!-- ================= SUKSES ================= -->
+    <section id="scr-success" class="screen hidden">
+      <div class="p-head">
+        <button class="back-btn" type="button" onclick="Portal.show('landing')"><span class="ms">arrow_back</span>
+          Halaman awal</button>
+      </div>
+      <div class="receipt">
+        <div class="receipt-top">
+          <span class="ms fill" style="font-size:34px">task_alt</span>
+          <h2>Permintaan terkirim</h2>
+          <p id="okWho"></p>
+          <div class="receipt-no" id="okNo"></div>
+          <p style="font-size:.85rem">Simpan nomor ini untuk mengecek status.</p>
+        </div>
+        <div class="slip-tear" aria-hidden="true"></div>
+        <div class="receipt-body">
+          <div id="okItems"></div>
+          <div class="d-flex gap-2 mt-3 flex-wrap">
+            <button class="btn btn-primary" type="button" onclick="Portal.openForm(true)"><span class="ms">add</span>
+              Ajukan lagi</button>
+            <button class="btn btn-ghost" type="button" onclick="Portal.openStatus(true)"><span
+                class="ms">fact_check</span> Lihat status</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= STATUS PERMINTAAN ================= -->
+    <section id="scr-status" class="screen hidden">
+      <div class="p-head">
+        <button class="back-btn" type="button" onclick="Portal.show('landing')"><span class="ms">arrow_back</span>
+          Kembali</button>
+        <button class="btn btn-ghost btn-sm" type="button" onclick="Portal.loadStatus()"><span class="ms">refresh</span>
+          Muat ulang</button>
+      </div>
+      <h2 class="p-title">Status permintaan barang</h2>
+      <p class="p-sub">Semua permintaan ditampilkan terbuka supaya proses persediaan transparan. Cari dengan nama, nomor
+        permintaan, atau nama barang.</p>
+
+      <div class="toolbar">
+        <div class="search">
+          <span class="ms">search</span>
+          <input id="stSearch" class="form-control" placeholder="Cari nama, nomor, atau barang">
+        </div>
+      </div>
+      <div class="filter-chips mb-3" id="stChips"></div>
+      <div id="stList"></div>
+      <div class="d-flex justify-content-center gap-2 mt-3" id="stPager"></div>
+    </section>
+
+    <!-- ================= LOGIN ================= -->
+    <section id="scr-login" class="screen hidden">
+      <div class="p-head">
+        <button class="back-btn" type="button" onclick="Portal.show('landing')"><span class="ms">arrow_back</span>
+          Kembali</button>
+      </div>
+      <div class="login-box">
+        <div class="panel">
+          <div class="brand mb-4">
+            <img class="js-logo" alt="">
+            <div><b>Masuk pengelola</b><span>SIMPEL BDK Bandung</span></div>
+          </div>
+          <form onsubmit="Portal.login(event)">
+            <div class="mb-3">
+              <label class="form-label" for="loginNama">Akun pengelola</label>
+              <select id="loginNama" class="form-select"></select>
+            </div>
+            <label class="form-label" for="loginPw">Password</label>
+            <div class="pw-wrap mb-3">
+              <input type="password" id="loginPw" class="form-control" autocomplete="current-password"
+                placeholder="Masukkan password">
+              <button type="button" class="pw-toggle" onclick="Portal.togglePw()" aria-label="Tampilkan password"><span
+                  class="ms" id="pwEye">visibility</span></button>
+            </div>
+            <div id="loginErr" class="text-danger small mb-3 hidden"></div>
+            <button type="submit" class="btn btn-primary w-100" id="btnLogin"><span class="ms">login</span>
+              Masuk</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <footer class="app-footer">
+      © 2026 SIMPEL BDK Bandung •
+      Dikembangkan oleh <a href="https://riffworks.my.id/" target="_blank" rel="noopener noreferrer">Riffal - Pranata Komputer BDK Bandung</a>
+    </footer>
+  </div>
+</div>
+<div id="admin" class="admin hidden">
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sb-brand">
+      <img class="js-logo" alt="Logo">
+      <div><b>SIMPEL</b><span>BDK Bandung</span></div>
+    </div>
+    <nav class="sb-nav">
+      <button class="sb-link" data-view="dashboard"><span class="ms">space_dashboard</span> Dashboard</button>
+      <button class="sb-link" data-view="permintaan"><span class="ms">assignment</span> Permintaan Barang <span
+          class="sb-badge hidden" id="navBadge">0</span></button>
+      <div class="sb-group">Persediaan</div>
+      <button class="sb-link" data-view="produk"><span class="ms">inventory_2</span> Daftar Barang</button>
+      <button class="sb-link" data-view="masuk"><span class="ms">move_to_inbox</span> Barang Masuk</button>
+      <button class="sb-link" data-view="keluar"><span class="ms">outbox</span> Barang Keluar</button>
+      <button class="sb-link" data-view="opname"><span class="ms">fact_check</span> Stok Opname</button>
+      <div class="sb-group">Laporan</div>
+      <button class="sb-link" data-view="lapopname"><span class="ms">summarize</span> Laporan Opname</button>
+      <button class="sb-link" data-view="kartustok"><span class="ms">receipt_long</span> Kartu Stok</button>
+      <div class="sb-group super-only hidden">Pengaturan</div>
+      <button class="sb-link super-only hidden" data-view="kelola"><span class="ms">manage_accounts</span> Pegawai &amp;
+        Admin</button>
+    </nav>
+    <div class="sb-foot">
+      <div class="sb-user">
+        <b id="sbUserName">Sartono</b>
+        <span id="sbUserRole">Super Admin</span>
+      </div>
+      <button class="sb-link" onclick="Admin.openMyPw()"><span class="ms">key</span> Ganti Password</button>
+      <button class="sb-link" onclick="Admin.logout()"><span class="ms">logout</span> Keluar</button>
+    </div>
+  </aside>
+  <div class="sb-backdrop" onclick="Admin.toggleSidebar(false)"></div>
+
+  <div class="main">
+    <!-- ================= TOPBAR ================= -->
+    <header class="topbar" id="topbar">
+      <button type="button" class="adm-brand-mini" onclick="Admin.toggleSheet(true)" aria-label="Buka menu navigasi"
+        title="Buka menu">S</button>
+      <button class="btn btn-ghost btn-icon menu-btn" onclick="Admin.toggleSidebar(true)" aria-label="Buka menu"><span
+          class="ms">menu</span></button>
+      <h1 id="viewTitle">Dashboard</h1>
+      <div class="tb-right">
+        <span class="small muted tb-greet" id="tbGreet"></span>
+        <div class="dropdown">
+          <button class="btn btn-ghost btn-icon bell" id="bellBtn" data-bs-toggle="dropdown"
+            data-bs-auto-close="outside" aria-label="Notifikasi permintaan">
+            <span class="ms">notifications</span>
+            <span class="bell-dot hidden" id="bellDot">0</span>
+          </button>
+          <div class="dropdown-menu dropdown-menu-end notif-menu">
+            <div class="notif-h"><b>Permintaan masuk</b><span class="small muted" id="notifSum"></span></div>
+            <div id="notifList"></div>
+            <div class="notif-foot"><button class="btn btn-soft btn-sm w-100" onclick="Admin.go('permintaan')">Buka
+                semua permintaan</button></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="content">
+
+      <!-- ================= DASHBOARD ================= -->
+      <section class="view" data-view="dashboard">
+        <div class="hello">
+          <h2 id="dHello">Selamat datang</h2>
+          <p id="dDate"></p>
+        </div>
+        <div class="stats">
+          <button class="stat stat-req" onclick="Admin.Dashboard.openPermintaan()">
+            <div class="lbl"><span class="ms">assignment_late</span> Permintaan perlu ditindak</div>
+            <div class="val" id="sReq">0</div>
+            <div class="sub" id="sReqSub">Tidak ada yang menunggu</div>
+          </button>
+          <div class="stat">
+            <div class="lbl"><span class="ms">inventory_2</span> Jenis barang terdaftar</div>
+            <div class="val" id="sProduk">0</div>
+            <div class="sub">di Daftar Barang</div>
+          </div>
+          <div class="stat">
+            <div class="lbl"><span class="ms">production_quantity_limits</span> Stok perlu diisi</div>
+            <div class="val" id="sLow">0</div>
+            <div class="sub" id="sLowSub"></div>
+          </div>
+          <div class="stat">
+            <div class="lbl"><span class="ms">swap_vert</span> Transaksi bulan ini</div>
+            <div class="val" id="sTrx">0</div>
+            <div class="sub" id="sTrxSub"></div>
+          </div>
+        </div>
+
+        <div class="dash-grid">
+          <div class="card-x">
+            <div class="card-x-h">
+              <h3>Jumlah transaksi</h3>
+              <div class="seg" id="chartSeg">
+                <button data-mode="harian">Bulan ini</button>
+                <button class="active" data-mode="bulanan">6 bulan</button>
+                <button data-mode="tahunIni">Tahun ini</button>
+                <button data-mode="perTahun">Per tahun</button>
+              </div>
+            </div>
+            <div class="card-x-b">
+              <div class="annual-bar">
+                <span class="small muted" id="dChartSub">Perbandingan transaksi masuk & keluar</span>
+                <span class="annual-pill hidden" id="dAnnualBadge"></span>
+              </div>
+              <div class="chart-box"><canvas id="chTrx"></canvas></div>
+            </div>
+          </div>
+          <div class="card-x">
+            <div class="card-x-h">
+              <h3>Sisa barang per gudang</h3>
+            </div>
+            <div class="card-x-b">
+              <div class="chart-box"><canvas id="chGudang"></canvas></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dash-grid">
+          <div class="card-x">
+            <div class="card-x-h">
+              <h3>Transaksi terbaru</h3>
+            </div>
+            <div class="card-x-b pt-1">
+              <ul class="mini-list" id="dRecent"></ul>
+            </div>
+          </div>
+          <div class="card-x">
+            <div class="card-x-h">
+              <h3>Stok menipis</h3><button class="btn btn-ghost btn-sm"
+                onclick="Admin.go('produk', {status:'Menipis'})">Lihat semua</button>
+            </div>
+            <div class="card-x-b pt-1">
+              <ul class="mini-list" id="dLow"></ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= PERMINTAAN ================= -->
+      <section class="view" data-view="permintaan">
+        <div class="tabs-x" id="reqTabs"></div>
+        <div class="toolbar">
+          <div class="search"><span class="ms">search</span><input id="reqSearch" class="form-control"
+              placeholder="Cari nama, nomor, atau barang"></div>
+          <button class="btn btn-ghost" onclick="Admin.Permintaan.load()"><span class="ms">refresh</span> Muat
+            ulang</button>
+          <button class="btn btn-ghost" onclick="Admin.exportType('permintaan', this)"><span class="ms">download</span>
+            Ekspor</button>
+          <button class="btn btn-primary" onclick="Admin.Permintaan.openManual()"><span class="ms">add</span> Tambah
+            permintaan</button>
+        </div>
+        <div id="reqList"></div>
+        <div class="d-flex justify-content-center gap-2 mt-3" id="reqPager"></div>
+      </section>
+
+      <!-- ================= DAFTAR BARANG ================= -->
+      <section class="view" data-view="produk">
+        <div class="toolbar">
+          <div class="search"><span class="ms">search</span><input id="pSearch" class="form-control"
+              placeholder="Cari kode, nama, atau jenis barang"></div>
+          <select id="pStatus" class="form-select" style="width:auto">
+            <option value="">Semua status</option>
+            <option>Tersedia</option>
+            <option>Menipis</option>
+            <option>Kosong</option>
+          </select>
+          <button class="btn btn-ghost" onclick="Admin.exportType('produk', this)"><span class="ms">download</span>
+            Ekspor</button>
+          <button class="btn btn-primary" onclick="Admin.Produk.openForm()"><span class="ms">add</span> Tambah
+            barang</button>
+        </div>
+        <div class="tbl-wrap">
+          <div class="tbl-scroll">
+            <table class="tbl">
+              <thead>
+                <tr>
+                  <th>Kode</th>
+                  <th>Nama barang</th>
+                  <th>Jenis</th>
+                  <th>Satuan</th>
+                  <th class="num">Min.</th>
+                  <th class="num">Stok</th>
+                  <th>Status</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="pBody"></tbody>
+            </table>
+          </div>
+          <div class="tbl-foot" id="pFoot"></div>
+        </div>
+      </section>
+
+      <!-- ================= BARANG MASUK ================= -->
+      <section class="view" data-view="masuk">
+        <div class="adm-tx-switch">
+          <button type="button" class="active" onclick="Admin.go('masuk')">Barang Masuk</button>
+          <button type="button" onclick="Admin.go('keluar')">Barang Keluar</button>
+        </div>
+        <div class="card-x mb-3">
+          <div class="card-x-h">
+            <h3>Catat barang masuk</h3>
+          </div>
+          <div class="card-x-b">
+            <form class="tx-form" onsubmit="Admin.Masuk.save(event)">
+              <div><label class="form-label" for="mTgl">Tanggal</label><input type="date" id="mTgl"
+                  class="form-control"></div>
+              <div class="wide"><label class="form-label" for="mBarang">Barang</label><select id="mBarang"></select>
+              </div>
+              <div><label class="form-label" for="mJumlah">Jumlah</label><input type="number" min="1" step="1"
+                  id="mJumlah" class="form-control tnum"></div>
+              <div><label class="form-label" for="mGudang">Gudang tujuan</label><select id="mGudang"
+                  class="form-select"></select></div>
+              <div><button type="submit" class="btn btn-primary w-100" id="mBtn"><span class="ms">save</span>
+                  Simpan</button></div>
+            </form>
+            <div class="info-line hidden" id="mInfo"></div>
+          </div>
+        </div>
+        <div class="toolbar">
+          <div class="search"><span class="ms">search</span><input id="mSearch" class="form-control"
+              placeholder="Cari kode atau nama barang"></div>
+          <select id="mFilter" class="form-select" style="width:auto">
+            <option value="">Semua gudang</option>
+          </select>
+          <button class="btn btn-ghost" onclick="Admin.exportType('masuk', this)"><span class="ms">download</span>
+            Ekspor</button>
+        </div>
+        <div class="tbl-wrap">
+          <div class="tbl-scroll">
+            <table class="tbl">
+              <thead>
+                <tr>
+                  <th>Tanggal</th>
+                  <th>Kode</th>
+                  <th>Nama barang</th>
+                  <th class="num">Jumlah</th>
+                  <th>Satuan</th>
+                  <th>Gudang</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="mBody"></tbody>
+            </table>
+          </div>
+          <div class="tbl-foot" id="mFoot"></div>
+        </div>
+      </section>
+
+      <!-- ================= BARANG KELUAR ================= -->
+      <section class="view" data-view="keluar">
+        <div class="adm-tx-switch">
+          <button type="button" onclick="Admin.go('masuk')">Barang Masuk</button>
+          <button type="button" class="active" onclick="Admin.go('keluar')">Barang Keluar</button>
+        </div>
+        <div class="card-x mb-3">
+          <div class="card-x-h">
+            <h3>Catat barang keluar</h3><span class="small muted">Permintaan yang disetujui otomatis tercatat di
+              sini.</span>
+          </div>
+          <div class="card-x-b">
+            <form class="tx-form keluar" onsubmit="Admin.Keluar.save(event)">
+              <div><label class="form-label" for="kTgl">Tanggal</label><input type="date" id="kTgl"
+                  class="form-control"></div>
+              <div class="wide"><label class="form-label" for="kBarang">Barang</label><select id="kBarang"></select>
+              </div>
+              <div><label class="form-label" for="kJumlah">Jumlah</label><input type="number" min="1" step="1"
+                  id="kJumlah" class="form-control tnum"></div>
+              <div><label class="form-label" for="kGudang">Gudang asal</label><select id="kGudang"
+                  class="form-select"></select></div>
+              <div class="row2">
+                <div><label class="form-label" for="kPenerima">Penerima barang</label><select id="kPenerima"
+                    placeholder="Ketik nama pegawai"></select></div>
+                <div><label class="form-label" for="kPj">Penanggung jawab</label><input id="kPj" class="form-control">
+                </div>
+                <div class="actions"><button type="submit" class="btn btn-primary w-100" id="kBtn"><span
+                      class="ms">save</span> Simpan</button></div>
+              </div>
+            </form>
+            <div class="info-line hidden" id="kInfo"></div>
+          </div>
+        </div>
+        <div class="toolbar">
+          <div class="search"><span class="ms">search</span><input id="kSearch" class="form-control"
+              placeholder="Cari kode, nama barang, atau penerima"></div>
+          <select id="kFilter" class="form-select" style="width:auto">
+            <option value="">Semua gudang</option>
+          </select>
+          <button class="btn btn-ghost" onclick="Admin.exportType('keluar', this)"><span class="ms">download</span>
+            Ekspor</button>
+        </div>
+        <div class="tbl-wrap">
+          <div class="tbl-scroll">
+            <table class="tbl">
+              <thead>
+                <tr>
+                  <th>Tanggal</th>
+                  <th>Nama barang</th>
+                  <th class="num">Jumlah</th>
+                  <th>Gudang</th>
+                  <th>Penerima</th>
+                  <th>Penanggung jawab</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="kBody"></tbody>
+            </table>
+          </div>
+          <div class="tbl-foot" id="kFoot"></div>
+        </div>
+      </section>
+
+      <!-- ================= STOK OPNAME ================= -->
+      <section class="view" data-view="opname">
+        <div class="card-x mb-3">
+          <div class="card-x-h">
+            <h3>Pengecekan stok fisik</h3>
+          </div>
+          <div class="card-x-b">
+            <div class="row g-3">
+              <div class="col-12 col-md-3"><label class="form-label" for="oTgl">Tanggal opname</label><input type="date"
+                  id="oTgl" class="form-control"></div>
+              <div class="col-12 col-md-6"><label class="form-label" for="oBarang">Barang</label><select
+                  id="oBarang"></select></div>
+              <div class="col-12 col-md-3"><label class="form-label" for="oPetugas">Petugas</label><input id="oPetugas"
+                  class="form-control"></div>
+            </div>
+            <div class="opname-box hidden" id="oBox">
+              <div class="op-nums">
+                <div class="op-num">
+                  <div class="l">Stok di sistem</div>
+                  <div class="v tnum" id="oSistem">0</div>
+                </div>
+                <div class="op-num">
+                  <div class="l">Stok fisik hasil hitung</div><input type="number" min="0" step="1" id="oFisik"
+                    class="tnum" placeholder="0">
+                </div>
+                <div class="op-num">
+                  <div class="l">Selisih</div>
+                  <div class="v tnum" id="oSelisih">0</div>
+                </div>
+              </div>
+              <div class="mt-3"><label class="form-label" for="oCatatan">Catatan <span class="muted fw-normal">(boleh
+                    dikosongkan)</span></label><input id="oCatatan" class="form-control"
+                  placeholder="Contoh: 2 rim rusak terkena air"></div>
+              <div class="form-check mt-3">
+                <input class="form-check-input" type="checkbox" id="oSesuaikan">
+                <label class="form-check-label fw-semibold" for="oSesuaikan">Ubah stok sistem menjadi sama dengan stok
+                  fisik</label>
+              </div>
+              <div class="d-flex justify-content-end gap-2 mt-3">
+                <button class="btn btn-ghost" onclick="Admin.Opname.reset()">Batal</button>
+                <button class="btn btn-primary" id="oBtn" onclick="Admin.Opname.save()"><span class="ms">save</span>
+                  Simpan hasil opname</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="toolbar">
+          <div class="search"><span class="ms">search</span><input id="oSearch" class="form-control"
+              placeholder="Cari kode atau nama barang"></div>
+          <select id="oFilter" class="form-select" style="width:auto">
+            <option value="">Semua hasil</option>
+            <option>Stok Disesuaikan</option>
+            <option>Tidak Disesuaikan</option>
+          </select>
+          <button class="btn btn-ghost" onclick="Admin.exportType('opname', this)"><span class="ms">download</span>
+            Ekspor</button>
+        </div>
+        <div class="tbl-wrap">
+          <div class="tbl-scroll">
+            <table class="tbl">
+              <thead>
+                <tr>
+                  <th>Tanggal</th>
+                  <th>Nama barang</th>
+                  <th class="num">Sistem</th>
+                  <th class="num">Fisik</th>
+                  <th class="num">Selisih</th>
+                  <th>Penyesuaian</th>
+                  <th>Petugas</th>
+                  <th>Catatan</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="oBody"></tbody>
+            </table>
+          </div>
+          <div class="tbl-foot" id="oFoot"></div>
+        </div>
+      </section>
+
+      <!-- ================= LAPORAN OPNAME ================= -->
+      <section class="view" data-view="lapopname">
+        <div class="card-x mb-3 no-print">
+          <div class="card-x-b">
+            <form class="row g-3 align-items-end" onsubmit="Admin.LapOpname.load(event)">
+              <div class="col-12 col-md-4"><label class="form-label" for="loMulai">Dari tanggal</label><input
+                  type="date" id="loMulai" class="form-control"></div>
+              <div class="col-12 col-md-4"><label class="form-label" for="loSelesai">Sampai tanggal</label><input
+                  type="date" id="loSelesai" class="form-control"></div>
+              <div class="col-12 col-md-4 d-flex gap-2">
+                <button class="btn btn-primary flex-fill" type="submit" id="loBtn"><span class="ms">visibility</span>
+                  Tampilkan</button>
+                <button class="btn btn-ghost hidden" type="button" id="loPrint" onclick="window.print()"
+                  aria-label="Cetak laporan opname" title="Cetak laporan"><span class="ms">print</span></button>
+                <button class="btn btn-ghost hidden" type="button" id="loXls" onclick="Admin.LapOpname.exportXls()"
+                  aria-label="Unduh laporan Excel" title="Unduh Excel"><span class="ms">download</span></button>
+              </div>
+            </form>
+          </div>
+        </div>
+        <div class="report" id="loReport">
+          <div class="empty"><span class="ms">date_range</span><b>Pilih rentang tanggal</b>Laporan berisi semua hasil
+            stok opname pada periode tersebut.</div>
+        </div>
+      </section>
+
+      <!-- ================= KARTU STOK ================= -->
+      <section class="view" data-view="kartustok">
+        <div class="card-x mb-3 no-print">
+          <div class="card-x-b">
+            <form class="row g-3 align-items-end" onsubmit="Admin.Kartu.load(event)">
+              <div class="col-12 col-lg-5"><label class="form-label" for="ksBarang">Barang</label><select
+                  id="ksBarang"></select></div>
+              <div class="col-6 col-lg-2"><label class="form-label" for="ksMulai">Dari</label><input type="date"
+                  id="ksMulai" class="form-control"></div>
+              <div class="col-6 col-lg-2"><label class="form-label" for="ksSelesai">Sampai</label><input type="date"
+                  id="ksSelesai" class="form-control"></div>
+              <div class="col-12 col-lg-3 d-flex gap-2">
+                <button class="btn btn-primary flex-fill" type="submit" id="ksBtn"><span class="ms">visibility</span>
+                  Tampilkan</button>
+                <button class="btn btn-ghost hidden" type="button" id="ksPrint" onclick="window.print()"
+                  aria-label="Cetak kartu stok" title="Cetak kartu stok"><span class="ms">print</span></button>
+                <button class="btn btn-ghost hidden" type="button" id="ksXls" onclick="Admin.Kartu.exportXls()"
+                  aria-label="Unduh kartu stok Excel" title="Unduh Excel"><span class="ms">download</span></button>
+              </div>
+            </form>
+          </div>
+        </div>
+        <div class="report" id="ksReport">
+          <div class="empty"><span class="ms">receipt_long</span><b>Pilih barang dan periode</b>Kartu stok menampilkan
+            riwayat masuk, keluar, dan penyesuaian opname beserta sisa stoknya.</div>
+        </div>
+      </section>
+
+      <!-- ================= PEGAWAI & ADMIN (SUPER ADMIN) ================= -->
+      <section class="view" data-view="kelola">
+        <div class="kelola-grid">
+          <div class="card-x">
+            <div class="card-x-h">
+              <h3>Pengelola / Admin SIMPEL</h3>
+              <button class="btn btn-primary btn-sm" type="button" onclick="Admin.Kelola.openAddAdmin()">
+                <span class="ms">person_add</span> Tambah admin
+              </button>
+            </div>
+            <div class="card-x-b">
+              <p class="small muted mb-3">Super Admin berada di tingkat tertinggi untuk mengelola daftar pegawai dan
+                akses pengelola lain.</p>
+              <div id="admList" class="adm-acc-list"></div>
+            </div>
+          </div>
+
+          <div class="card-x">
+            <div class="card-x-h">
+              <h3>Daftar Pegawai <span class="small muted fw-normal tnum" id="pegCount"></span></h3>
+              <button class="btn btn-primary btn-sm" type="button" onclick="Admin.Kelola.openPegForm()">
+                <span class="ms">add</span> Tambah pegawai
+              </button>
+            </div>
+            <div class="card-x-b">
+              <div class="search mb-3">
+                <span class="ms">search</span>
+                <input id="pegSearch" class="form-control" placeholder="Cari nama pegawai">
+              </div>
+              <div class="peg-scroll">
+                <table class="tbl">
+                  <thead>
+                    <tr>
+                      <th style="width:48px">#</th>
+                      <th>Nama Pegawai</th>
+                      <th class="text-end" style="width:110px">Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody id="pegList"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="app-footer">
+        © 2026 SIMPEL BDK Bandung •
+        Dikembangkan oleh <a href="https://riffworks.my.id/" target="_blank" rel="noopener noreferrer">Riffal - Pranata Komputer BDK Bandung</a>
+      </footer>
+    </div>
+  </div>
+
+  <!-- ================= MOBILE 5-TAB BOTTOM NAV ================= -->
+  <nav class="adm-bnav" id="admBnav" aria-label="Navigasi utama admin">
+    <button type="button" class="adm-bnav-item" data-view="dashboard" onclick="Admin.go('dashboard')">
+      <span class="ms">space_dashboard</span><span>Dashboard</span>
+    </button>
+    <button type="button" class="adm-bnav-item" data-view="permintaan" onclick="Admin.go('permintaan')">
+      <span class="ms">assignment</span><span>Permintaan</span>
+      <span class="adm-bnav-badge hidden" id="bnavBadge">0</span>
+    </button>
+    <button type="button" class="adm-bnav-item" data-view="produk" onclick="Admin.go('produk')">
+      <span class="ms">inventory_2</span><span>Barang</span>
+    </button>
+    <button type="button" class="adm-bnav-item" data-view="masuk" data-group="transaksi" onclick="Admin.go('masuk')">
+      <span class="ms">swap_horiz</span><span>Transaksi</span>
+    </button>
+    <button type="button" class="adm-bnav-item" id="bnavMore" data-group="lainnya" onclick="Admin.toggleSheet(true)">
+      <span class="ms">more_horiz</span><span>Lainnya</span>
+    </button>
+  </nav>
+
+  <!-- ================= MOBILE BOTTOM SHEET: MENU LAINNYA ================= -->
+  <div class="adm-sheet-backdrop" id="admSheetBackdrop" onclick="Admin.toggleSheet(false)"></div>
+  <div class="adm-sheet" id="admSheet" role="dialog" aria-modal="true" aria-label="Menu lainnya">
+    <div class="adm-sheet-handle" aria-hidden="true"></div>
+    <div class="adm-sheet-head">
+      <b>Menu Lainnya</b>
+      <button type="button" class="btn btn-ghost btn-icon" onclick="Admin.toggleSheet(false)" aria-label="Tutup menu">
+        <span class="ms">close</span>
+      </button>
+    </div>
+    <div class="adm-sheet-grp">Transaksi &amp; Opname</div>
+    <button type="button" class="adm-sheet-item" data-view="masuk" onclick="Admin.go('masuk')">
+      <span class="l"><span class="ms">move_to_inbox</span> Barang Masuk</span><span class="ms muted">chevron_right</span>
+    </button>
+    <button type="button" class="adm-sheet-item" data-view="keluar" onclick="Admin.go('keluar')">
+      <span class="l"><span class="ms">outbox</span> Barang Keluar</span><span class="ms muted">chevron_right</span>
+    </button>
+    <button type="button" class="adm-sheet-item" data-view="opname" onclick="Admin.go('opname')">
+      <span class="l"><span class="ms">fact_check</span> Stok Opname</span><span class="ms muted">chevron_right</span>
+    </button>
+    <div class="adm-sheet-grp">Laporan</div>
+    <button type="button" class="adm-sheet-item" data-view="lapopname" onclick="Admin.go('lapopname')">
+      <span class="l"><span class="ms">summarize</span> Laporan Opname</span><span class="ms muted">chevron_right</span>
+    </button>
+    <button type="button" class="adm-sheet-item" data-view="kartustok" onclick="Admin.go('kartustok')">
+      <span class="l"><span class="ms">receipt_long</span> Kartu Stok</span><span class="ms muted">chevron_right</span>
+    </button>
+    <div class="adm-sheet-grp super-only hidden">Pengaturan</div>
+    <button type="button" class="adm-sheet-item super-only hidden" data-view="kelola" onclick="Admin.go('kelola')">
+      <span class="l"><span class="ms">manage_accounts</span> Pegawai &amp; Admin</span><span
+        class="ms muted">chevron_right</span>
+    </button>
+    <button type="button" class="adm-sheet-item mt-2" onclick="Admin.toggleSheet(false); Admin.openMyPw()">
+      <span class="l"><span class="ms">key</span> Ganti Password</span><span class="ms muted">chevron_right</span>
+    </button>
+    <button type="button" class="adm-sheet-logout" onclick="Admin.toggleSheet(false); Admin.logout()">
+      <span class="ms">logout</span> Keluar dari Admin
+    </button>
+  </div>
+
+  <!-- ================= MODAL: BARANG ================= -->
+  <div class="modal fade" id="mdlProduk" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <form class="modal-content" onsubmit="Admin.Produk.save(event)">
+        <div class="modal-header">
+          <h5 class="modal-title" id="pfTitle">Tambah barang</h5><button type="button" class="btn-close"
+            data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row g-3">
+            <div class="col-12"><label class="form-label" for="pfKode">Kode barang</label><input id="pfKode"
+                class="form-control tnum" placeholder="1.01.03.01.001.000001"></div>
+            <div class="col-12"><label class="form-label" for="pfNama">Nama barang</label><input id="pfNama"
+                class="form-control"></div>
+            <div class="col-12"><label class="form-label" for="pfJenis">Jenis barang</label><input id="pfJenis"
+                class="form-control" placeholder="Terisi otomatis dari kode">
+              <div class="form-text">Terisi otomatis dari 10 digit awal kode BMN. Boleh diubah.</div>
+            </div>
+            <div class="col-6"><label class="form-label" for="pfSatuan">Satuan</label><input id="pfSatuan"
+                class="form-control" list="satuanList"></div>
+            <div class="col-6"><label class="form-label" for="pfMin">Stok minimal</label><input type="number" min="0"
+                step="1" id="pfMin" class="form-control tnum"></div>
+          </div>
+          <datalist id="satuanList">
+            <option>Buah</option>
+            <option>Pcs</option>
+            <option>Rim</option>
+            <option>Rol</option>
+            <option>Lusin</option>
+            <option>Pak</option>
+            <option>Dus</option>
+            <option>Box</option>
+            <option>Set</option>
+            <option>Tube</option>
+            <option>Botol</option>
+            <option>Lembar</option>
+            <option>Meter</option>
+            <option>Kilogram</option>
+            <option>Stel</option>
+            <option>Eksemplar</option>
+            <option>Kaleng</option>
+            <option>Bungkus</option>
+            <option>Sachet</option>
+            <option>Galon</option>
+          </datalist>
+        </div>
+        <div class="modal-footer"><button type="button" class="btn btn-ghost"
+            data-bs-dismiss="modal">Batal</button><button type="submit" class="btn btn-primary" id="pfBtn">Simpan
+            barang</button></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: EDIT TRANSAKSI ================= -->
+  <div class="modal fade" id="mdlTrx" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <form class="modal-content" onsubmit="Admin.saveTrxEdit(event)">
+        <div class="modal-header">
+          <h5 class="modal-title" id="teTitle">Edit transaksi</h5><button type="button" class="btn-close"
+            data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <p class="mb-3"><b id="teBarang"></b><br><span class="small muted" id="teKode"></span></p>
+          <div class="row g-3">
+            <div class="col-6"><label class="form-label" for="teTgl">Tanggal</label><input type="date" id="teTgl"
+                class="form-control"></div>
+            <div class="col-6"><label class="form-label" for="teJumlah">Jumlah</label><input type="number" min="1"
+                step="1" id="teJumlah" class="form-control tnum"></div>
+            <div class="col-12"><label class="form-label" for="teGudang">Gudang</label><select id="teGudang"
+                class="form-select"></select></div>
+            <div class="col-12 te-keluar"><label class="form-label" for="tePenerima">Penerima barang</label><select
+                id="tePenerima" placeholder="Ketik nama pegawai"></select></div>
+            <div class="col-12 te-keluar"><label class="form-label" for="tePj">Penanggung jawab</label><input id="tePj"
+                class="form-control"></div>
+          </div>
+        </div>
+        <div class="modal-footer"><button type="button" class="btn btn-ghost"
+            data-bs-dismiss="modal">Batal</button><button type="submit" class="btn btn-primary" id="teBtn">Simpan
+            perubahan</button></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: SETUJUI ================= -->
+  <div class="modal fade" id="mdlApprove" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <form class="modal-content" onsubmit="Admin.Permintaan.confirmApprove(event)">
+        <div class="modal-header">
+          <h5 class="modal-title">Setujui permintaan</h5><button type="button" class="btn-close"
+            data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div id="apInfo" class="mb-3"></div>
+          <div class="row g-3">
+            <div class="col-12 col-sm-6"><label class="form-label" for="apGudang">Ambil dari gudang</label><select
+                id="apGudang" class="form-select"></select></div>
+            <div class="col-12 col-sm-6"><label class="form-label" for="apPj">Penanggung jawab</label><input id="apPj"
+                class="form-control"></div>
+          </div>
+          <p class="small muted mt-3 mb-0">Stok berkurang dan transaksi otomatis tercatat di Barang Keluar.</p>
+        </div>
+        <div class="modal-footer"><button type="button" class="btn btn-ghost"
+            data-bs-dismiss="modal">Batal</button><button type="submit" class="btn btn-primary" id="apBtn"><span
+              class="ms">check</span> Setujui</button></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: TANGGUHKAN ================= -->
+  <div class="modal fade" id="mdlTangguh" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <form class="modal-content" onsubmit="Admin.Permintaan.confirmTangguh(event)">
+        <div class="modal-header">
+          <h5 class="modal-title">Tangguhkan permintaan</h5><button type="button" class="btn-close"
+            data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div id="tgInfo" class="mb-3"></div>
+          <label class="form-label" for="tgAlasan">Alasan yang dilihat pemohon</label>
+          <div class="reason-chips" id="tgChips">
+            <button type="button" class="chip">Stok sedang kosong</button>
+            <button type="button" class="chip">Stok belum mencukupi</button>
+            <button type="button" class="chip">Barang sedang dalam pengadaan</button>
+            <button type="button" class="chip">Menunggu persetujuan atasan</button>
+          </div>
+          <textarea id="tgAlasan" class="form-control" rows="2" maxlength="300"></textarea>
+          <div class="mt-3"><label class="form-label" for="tgPj">Nama pengelola</label><input id="tgPj"
+              class="form-control"></div>
+          <p class="small muted mt-3 mb-0">Permintaan yang ditangguhkan tetap bisa disetujui nanti setelah stok
+            tersedia.</p>
+        </div>
+        <div class="modal-footer"><button type="button" class="btn btn-ghost"
+            data-bs-dismiss="modal">Batal</button><button type="submit" class="btn btn-amber" id="tgBtn"><span
+              class="ms">pause_circle</span> Tangguhkan</button></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: TAMBAH PERMINTAAN MANUAL ================= -->
+  <div class="modal fade" id="mdlManualReq" tabindex="-1" aria-labelledby="mrTitle">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <form class="modal-content" onsubmit="Admin.Permintaan.saveManual(event)" autocomplete="off">
+        <div class="modal-header">
+          <h5 class="modal-title" id="mrTitle">Tambah permintaan manual</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row g-3 mb-3">
+            <div class="col-12 col-md-7">
+              <label class="form-label" for="mrNama">Nama pemohon</label>
+              <select id="mrNama" placeholder="Ketik untuk mencari nama pegawai"></select>
+            </div>
+            <div class="col-12 col-md-5">
+              <label class="form-label" for="mrWaktu">Tanggal &amp; waktu</label>
+              <input type="datetime-local" id="mrWaktu" class="form-control" required>
+            </div>
+            <div class="col-12">
+              <label class="form-label" for="mrKeperluan">Keperluan</label>
+              <input id="mrKeperluan" class="form-control" maxlength="300"
+                placeholder="Contoh: Diklat Teknis Guru Madrasah" required>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <div class="d-flex align-items-center justify-content-between mb-2">
+              <label class="form-label mb-0">Barang yang diminta</label>
+              <span class="small muted">Stok tampil real-time</span>
+            </div>
+            <div id="mrItems" class="d-flex flex-column gap-2"></div>
+            <button type="button" class="btn btn-soft btn-sm mt-2" onclick="Admin.Permintaan.addManualItem()">
+              <span class="ms">add</span> Tambah barang
+            </button>
+            <div id="mrStockNote" class="small mt-2 hidden" style="color:var(--amber-ink)"></div>
+          </div>
+
+          <div>
+            <label class="form-label" for="mrCatatan">Catatan <span class="muted fw-normal">(opsional)</span></label>
+            <textarea id="mrCatatan" class="form-control" rows="2" maxlength="300"
+              placeholder="Contoh: Permintaan lisan / titipan ruangan"></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-bs-dismiss="modal">Batal</button>
+          <button type="submit" class="btn btn-primary" id="mrBtn">
+            <span class="ms">save</span> Simpan permintaan
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: EDIT BARANG PERMINTAAN ================= -->
+  <div class="modal fade" id="mdlEditReq" tabindex="-1" aria-labelledby="erTitle">
+    <div class="modal-dialog modal-dialog-centered">
+      <form class="modal-content" onsubmit="Admin.Permintaan.saveEdit(event)" autocomplete="off">
+        <div class="modal-header">
+          <h5 class="modal-title" id="erTitle">Edit barang permintaan</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+        </div>
+        <div class="modal-body">
+          <div id="erInfo" class="small muted mb-3"></div>
+          <div class="mb-3">
+            <label class="form-label" for="erBarang">Barang</label>
+            <select id="erBarang" placeholder="Cari nama atau kode barang"></select>
+          </div>
+          <div class="mb-2">
+            <label class="form-label" for="erJumlah">Jumlah</label>
+            <div class="input-group">
+              <input type="number" id="erJumlah" class="form-control tnum" min="1" max="9999" required>
+              <span class="input-group-text" id="erSatuan">-</span>
+            </div>
+          </div>
+          <div id="erNote" class="small mt-2"></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-bs-dismiss="modal">Batal</button>
+          <button type="submit" class="btn btn-primary" id="erBtn">
+            <span class="ms">save</span> Simpan perubahan
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: BATALKAN PERMINTAAN ================= -->
+  <div class="modal fade" id="mdlBatal" tabindex="-1" aria-labelledby="btTitle">
+    <div class="modal-dialog modal-dialog-centered">
+      <form class="modal-content" onsubmit="Admin.Permintaan.confirmBatal(event)">
+        <div class="modal-header">
+          <h5 class="modal-title" id="btTitle">Batalkan permintaan</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+        </div>
+        <div class="modal-body">
+          <div id="btInfo" class="mb-3"></div>
+          <label class="form-label" for="btAlasan">Alasan pembatalan (dilihat pemohon)</label>
+          <div class="reason-chips" id="btChips">
+            <button type="button" class="chip">Dibatalkan atas permintaan pemohon</button>
+            <button type="button" class="chip">Salah pengajuan / dobel</button>
+            <button type="button" class="chip">Barang tidak tersedia di persediaan</button>
+          </div>
+          <textarea id="btAlasan" class="form-control" rows="2" maxlength="300" required></textarea>
+          <div class="mt-3">
+            <label class="form-label" for="btPj">Nama pengelola</label>
+            <input id="btPj" class="form-control" required>
+          </div>
+          <p class="small muted mt-3 mb-0">Permintaan yang dibatalkan tetap tercatat di riwayat status dengan alasan di
+            atas.</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-bs-dismiss="modal">Kembali</button>
+          <button type="submit" class="btn btn-danger" id="btBtn"><span class="ms">cancel</span> Batalkan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: CETAK BON PENGELUARAN ================= -->
+  <div class="modal fade" id="mdlPrintBon" tabindex="-1" aria-labelledby="bonTitle">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="bonTitle">Pratinjau Bon Pengeluaran Barang</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+        </div>
+        <div class="modal-body">
+          <div id="bonPreview"></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-bs-dismiss="modal">Tutup</button>
+          <button type="button" class="btn btn-primary" onclick="Admin.Permintaan.doPrintBon()">
+            <span class="ms">print</span> Cetak Bon
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: GANTI PASSWORD SENDIRI ================= -->
+  <div class="modal fade" id="mdlMyPw" tabindex="-1" aria-labelledby="mpTitle">
+    <div class="modal-dialog modal-dialog-centered">
+      <form class="modal-content" onsubmit="Admin.saveMyPw(event)" autocomplete="off">
+        <div class="modal-header">
+          <h5 class="modal-title" id="mpTitle">Ganti password</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-3">
+            <label class="form-label" for="mpOld">Password lama</label>
+            <input type="password" id="mpOld" class="form-control" autocomplete="current-password" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="mpNew">Password baru (minimal 6 karakter)</label>
+            <input type="password" id="mpNew" class="form-control" autocomplete="new-password" minlength="6" required>
+          </div>
+          <div>
+            <label class="form-label" for="mpConf">Ulangi password baru</label>
+            <input type="password" id="mpConf" class="form-control" autocomplete="new-password" minlength="6" required>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-bs-dismiss="modal">Batal</button>
+          <button type="submit" class="btn btn-primary" id="mpBtn"><span class="ms">key</span> Simpan password</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: TAMBAH / EDIT PEGAWAI ================= -->
+  <div class="modal fade" id="mdlPegawai" tabindex="-1" aria-labelledby="pegTitle">
+    <div class="modal-dialog modal-dialog-centered">
+      <form class="modal-content" onsubmit="Admin.Kelola.savePegawai(event)" autocomplete="off">
+        <div class="modal-header">
+          <h5 class="modal-title" id="pegTitle">Tambah pegawai</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+        </div>
+        <div class="modal-body">
+          <input type="hidden" id="pegRow">
+          <label class="form-label" for="pegNama">Nama lengkap pegawai</label>
+          <input id="pegNama" class="form-control" maxlength="120" placeholder="Contoh: Drs. Ahmad Fauzi, M.Pd."
+            required>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-bs-dismiss="modal">Batal</button>
+          <button type="submit" class="btn btn-primary" id="pegBtn"><span class="ms">save</span> Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: TAMBAH ADMIN DARI PEGAWAI ================= -->
+  <div class="modal fade" id="mdlAdminAdd" tabindex="-1" aria-labelledby="aaTitle">
+    <div class="modal-dialog modal-dialog-centered">
+      <form class="modal-content" onsubmit="Admin.Kelola.saveAdmin(event)" autocomplete="off">
+        <div class="modal-header">
+          <h5 class="modal-title" id="aaTitle">Tambah pengelola (Admin)</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-3">
+            <label class="form-label" for="admPegNama">Pilih dari daftar pegawai</label>
+            <select id="admPegNama" placeholder="Ketik nama pegawai"></select>
+          </div>
+          <div>
+            <label class="form-label" for="admPw">Password login (minimal 6 karakter)</label>
+            <input type="password" id="admPw" class="form-control" autocomplete="new-password" minlength="6"
+              placeholder="Buat password untuk pengelola ini" required>
+          </div>
+          <p class="small muted mt-3 mb-0">Pengelola baru dapat memproses permintaan, transaksi, stok opname, dan
+            laporan. Menu Pegawai &amp; Admin tetap khusus Super Admin.</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-bs-dismiss="modal">Batal</button>
+          <button type="submit" class="btn btn-primary" id="admBtn"><span class="ms">person_add</span> Tambah
+            admin</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: RESET PASSWORD ADMIN ================= -->
+  <div class="modal fade" id="mdlAdminPw" tabindex="-1" aria-labelledby="apwTitle">
+    <div class="modal-dialog modal-dialog-centered">
+      <form class="modal-content" onsubmit="Admin.Kelola.saveResetPw(event)" autocomplete="off">
+        <div class="modal-header">
+          <h5 class="modal-title" id="apwTitle">Reset password pengelola</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+        </div>
+        <div class="modal-body">
+          <input type="hidden" id="apwRow">
+          <div id="apwInfo" class="small muted mb-3"></div>
+          <label class="form-label" for="apwBaru">Password baru (minimal 6 karakter)</label>
+          <input type="password" id="apwBaru" class="form-control" autocomplete="new-password" minlength="6" required>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-bs-dismiss="modal">Batal</button>
+          <button type="submit" class="btn btn-primary" id="apwBtn"><span class="ms">key</span> Simpan password</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="bonPrintRoot" class="bon-print-root" aria-hidden="true"></div>
+</div>
+  <div id="toastStack" class="toast-stack" aria-live="polite"></div>
+
+  <script>
+    window.SIMPEL_API_URL = 'https://script.google.com/macros/s/AKfycbwaKqM805cY8ucN1Ed-fENL6nURnE8CmvprRtTcVhwT5iE8GvICoXHMIdggnQqfmt4rpQ/exec';
+    window.CFG = {
+      logo: 'https://i.ibb.co.com/dsqGJ4L6/SIMPEL-Logo.png',
+      defaultPj: 'Sartono'
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/js/tom-select.complete.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" defer></script>
+  <script src="assets/common.js" defer></script>
+  <script src="assets/portal.js" defer></script>
+  <script src="assets/admin.js" defer></script>
+</body>
+
+</html>
